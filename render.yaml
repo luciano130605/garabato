@@ -10,4 +10,4 @@ services:
     healthCheckPath: /health
     envVars:
       - key: ALLOWED_ORIGINS
-        value: https://garabato-one.vercel.app
+        value: https://garabato-one.vercel.app,https://garabato.lucianodelapena.com
