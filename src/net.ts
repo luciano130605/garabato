@@ -6,7 +6,7 @@ const wsUrl = (room: string) => SERVER.replace(/^http/, "ws") + "/ws?room=" + ro
 
 /** El servidor gratis de Render se duerme si nadie lo usa: lo despertamos apenas se abre la app. */
 export function wake() {
-  try { fetch(SERVER + "/health", { cache: "no-store", mode: "cors" }).catch(() => {}); } catch { /* sin red */ }
+  try { fetch(SERVER + "/", { cache: "no-store", mode: "cors" }).catch(() => {}); } catch { /* sin red */ }
 }
 
 const enc = new TextEncoder();

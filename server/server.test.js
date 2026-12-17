@@ -45,3 +45,13 @@ test("no mezcla salas y rechaza salas mal formadas", async () => {
   a.ws.close(); other.ws.close();
   await s.close();
 });
+
+test("con ALLOWED_ORIGINS solo acepta esas páginas", async () => {
+  const s = await startServer(0, "https://garabato-one.vercel.app");
+  const ok = new WebSocket(`ws://127.0.0.1:${s.port}/ws?room=${ROOM}`, { headers: { Origin: "https://garabato-one.vercel.app" } });
+  await new Promise((r, j) => { ok.on("open", r); ok.on("error", j); });
+  const bad = new WebSocket(`ws://127.0.0.1:${s.port}/ws?room=${ROOM}`, { headers: { Origin: "https://otra.com" } });
+  await assert.rejects(new Promise((r, j) => { bad.on("open", r); bad.on("error", j); }));
+  ok.close();
+  await s.close();
+});
