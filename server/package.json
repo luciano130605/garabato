@@ -1,0 +1,16 @@
+{
+  "name": "garabato-back",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Servidor de tiempo real (WebSocket) de Garabato",
+  "main": "server.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "ws": "8.23.3"
+  }
+}

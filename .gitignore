@@ -1,0 +1,9 @@
+node_modules
+dist
+dist-duo
+*.tsbuildinfo
+.env
+.env.*
+public/icon-*.png
+public/apple-touch-icon.png
+public/maskable-*.png
